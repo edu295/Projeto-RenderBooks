@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RenderBooks | Livraria Editorial & Didática</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Barra Superior de Acessibilidade -->
+  <div class="top-bar">
+    <div class="accessibility-controls">
+      <button id="btnAumentarFonte" title="Aumentar Fonte" aria-label="Aumentar tamanho do texto">A+</button>
+      <button id="btnDiminuirFonte" title="Diminuir Fonte" aria-label="Diminuir tamanho do texto">A-</button>
+      <button id="btnTema" title="Alternar Tema" aria-label="Alternar tema de cores">🌙 Modo Escuro</button>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <!-- Cabeçalho Principal -->
+    <header class="hero">
+      <span class="tag">EDITORIAL & ACERVO LITERÁRIO</span>
+      <h1 class="brand-title">RenderBooks</h1>
+      <p>ACERVO EXCLUSIVO DE OBRAS CLÁSSICAS, LITERATURA MUNDIAL E ACERVO ACADÊMICO.</p>
+    </header>
+
+    <!-- Vitrine de Livros com Animação 3D -->
+    <section class="card-grid" aria-label="Vitrine de Livros em Destaque">
+      
+      <!-- Livro 1 -->
+      <article class="card book-card">
+        <div class="book-container">
+          <div class="book" role="button" tabindex="0" aria-label="Abrir pré-visualização de Duna">
+            <div class="spine"></div>
+            <div class="pages-stack"></div>
+            <div class="cover front cover-gold">
+              <span class="book-genre">FICÇÃO CIENTÍFICA</span>
+              <span class="book-title">DUNA</span>
+              <span class="book-author">Frank Herbert</span>
+            </div>
+            <div class="page page-1"><span>Capítulo I</span></div>
+            <div class="page page-2"><span>Arrakis</span></div>
+            <div class="page page-3"><span>A Profecia</span></div>
+            <div class="cover back"></div>
+          </div>
+        </div>
+        <div class="book-info">
+          <h3>Duna — Edição de Luxo</h3>
+          <p class="price">R$ 119,90</p>
+          <div class="action-buttons">
+            <button class="btn-luxury-sm btn-preview" data-book-id="1">📖 PRÉ-VISUALIZAR</button>
+            <button class="btn-luxury">COMPRAR</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Livro 2 -->
+      <article class="card book-card">
+        <div class="book-container">
+          <div class="book" role="button" tabindex="0" aria-label="Abrir pré-visualização de Dom Casmurro">
+            <div class="spine"></div>
+            <div class="pages-stack"></div>
+            <div class="cover front cover-emerald">
+              <span class="book-genre">LITERATURA BRASILEIRA</span>
+              <span class="book-title">DOM CASMURRO</span>
+              <span class="book-author">Machado de Assis</span>
+            </div>
+            <div class="page page-1"><span>Capítulo I</span></div>
+            <div class="page page-2"><span>Capitu</span></div>
+            <div class="page page-3"><span>Olhos de Ressaca</span></div>
+            <div class="cover back"></div>
+          </div>
+        </div>
+        <div class="book-info">
+          <h3>Dom Casmurro</h3>
+          <p class="price">R$ 59,90</p>
+          <div class="action-buttons">
+            <button class="btn-luxury-sm btn-preview" data-book-id="2">📖 PRÉ-VISUALIZAR</button>
+            <button class="btn-luxury">COMPRAR</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Livro 3 -->
+      <article class="card book-card">
+        <div class="book-container">
+          <div class="book" role="button" tabindex="0" aria-label="Abrir pré-visualização de Teoria da Cor">
+            <div class="spine"></div>
+            <div class="pages-stack"></div>
+            <div class="cover front cover-ruby">
+              <span class="book-genre">ARTE & DESIGN</span>
+              <span class="book-title">TEORIA DA COR</span>
+              <span class="book-author">Simões & Silva</span>
+            </div>
+            <div class="page page-1"><span>Luz & Sombra</span></div>
+            <div class="page page-2"><span>Vetores</span></div>
+            <div class="page page-3"><span>Composição</span></div>
+            <div class="cover back"></div>
+          </div>
+        </div>
+        <div class="book-info">
+          <h3>Teoria do Render & Cor</h3>
+          <p class="price">R$ 149,90</p>
+          <div class="action-buttons">
+            <button class="btn-luxury-sm btn-preview" data-book-id="3">📖 PRÉ-VISUALIZAR</button>
+            <button class="btn-luxury">COMPRAR</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Simulador de Frete & Desconto -->
+    <section class="game-card">
+      <h2>Simulador de Compras & Frete</h2>
+      <p>Calcule o valor do pedido com desconto progressivo por volume:</p>
+      
+      <div class="input-group">
+        <label for="qtdLivros">Quantidade de exemplares:</label>
+        <div class="input-wrapper">
+          <input type="number" id="qtdLivros" placeholder="Ex: 2" min="1" value="1">
+          <button id="btnCalcular" class="btn-luxury">CALCULAR TOTAL</button>
+        </div>
+      </div>
+
+      <div id="resultado" class="result-box hidden" aria-live="polite">
+        <h3>Resumo do Pedido:</h3>
+        <p id="textoResultado"></p>
+      </div>
+    </section>
+
+    <!-- Tabela de Categorias -->
+    <section class="game-card">
+      <h2>Catálogo de Seções</h2>
+      <div class="table-responsive">
+        <table class="gamer-table">
+          <thead>
+            <tr>
+              <th scope="col">Gênero</th>
+              <th scope="col">Acervo Disponível</th>
+              <th scope="col">Prazo de Entrega</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ficção Clássica & Sci-Fi</strong></td>
+              <td>1.420 Obras</td>
+              <td>2 a 4 Dias Úteis</td>
+            </tr>
+            <tr>
+              <td><strong>Literatura Nacional & Poesia</strong></td>
+              <td>890 Obras</td>
+              <td>1 a 3 Dias Úteis</td>
+            </tr>
+            <tr>
+              <td><strong>Arte, Design & Computação Gráfica</strong></td>
+              <td>530 Obras</td>
+              <td>2 a 5 Dias Úteis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Acervo Digital Gratuito -->
+    <section class="game-card free-books-section">
+      <div class="section-header-free">
+        <span class="badge-free">PROJETO SOCIAL & DIDÁTICO</span>
+        <h2>🎓 Acervo Digital Gratuito para Estudantes</h2>
+        <p>Obras em domínio público e guias didáticos disponíveis para download sem custo.</p>
+      </div>
+
+      <div class="free-books-grid">
+
+        <!-- Livro Gratuito 1 -->
+        <div class="free-book-card">
+          <div class="free-book-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="Capa ilustrativa do livro A Divina Comédia">
+            <span class="image-credits">Foto: Unsplash (Uso Livre)</span>
+          </div>
+          <div class="free-book-content">
+            <span class="free-genre">LITERATURA CLÁSSICA</span>
+            <h3>A Divina Comédia</h3>
+            <p class="author">Dante Alighieri</p>
+            <p class="desc">Jornada épica pela literatura clássica universal.</p>
+            <button class="btn-free-download btn-download-action">📥 BAIXAR PDF GRATUITO</button>
+          </div>
+        </div>
+
+        <!-- Livro Gratuito 2 -->
+        <div class="free-book-card">
+          <div class="free-book-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80" alt="Capa ilustrativa do livro O Cortiço">
+            <span class="image-credits">Foto: Unsplash (Uso Livre)</span>
+          </div>
+          <div class="free-book-content">
+            <span class="free-genre">REALISMO / NATURALISMO</span>
+            <h3>O Cortiço</h3>
+            <p class="author">Aluísio Azevedo</p>
+            <p class="desc">Estudo social e clássico do naturalismo brasileiro.</p>
+            <button class="btn-free-download btn-download-action">📥 BAIXAR PDF GRATUITO</button>
+          </div>
+        </div>
+
+        <!-- Livro Gratuito 3 -->
+        <div class="free-book-card">
+          <div class="free-book-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1495640388908-05fa85288e61?auto=format&fit=crop&w=600&q=80" alt="Capa ilustrativa do livro Frankenstein">
+            <span class="image-credits">Foto: Unsplash (Uso Livre)</span>
+          </div>
+          <div class="free-book-content">
+            <span class="free-genre">LITERATURA GÓTICA</span>
+            <h3>Frankenstein</h3>
+            <p class="author">Mary Shelley</p>
+            <p class="desc">A clássica obra de ficção e reflexão filosófica.</p>
+            <button class="btn-free-download btn-download-action">📥 BAIXAR PDF GRATUITO</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Links Externos Recomendados -->
+      <div class="external-links-container">
+        <h3>🔗 Bibliotecas Virtuais Gratuitas Recomendadas:</h3>
+        <div class="external-links-grid">
+          <a href="http://www.dominiopublico.gov.br" target="_blank" rel="noopener noreferrer" class="link-card">
+            <strong>Portal Domínio Público</strong>
+            <span>Biblioteca digital oficial do Governo Federal com milhares de obras livres.</span>
+          </a>
+          <a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer" class="link-card">
+            <strong>Project Gutenberg</strong>
+            <span>Mais de 70.000 e-books gratuitos de literatura clássica mundial.</span>
+          </a>
+          <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer" class="link-card">
+            <strong>Open Library</strong>
+            <span>Catálogo aberto com empréstimo gratuito de livros digitais e acadêmicos.</span>
+          </a>
+          <a href="https://archive.org/details/texts" target="_blank" rel="noopener noreferrer" class="link-card">
+            <strong>Internet Archive Books</strong>
+            <span>Milhões de livros e textos didáticos históricos totalmente gratuitos.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de Pré-Visualização -->
+  <div id="modalPreview" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn" aria-label="Fechar modal">&times;</button>
+      <div class="modal-header">
+        <span class="badge-free">PRÉ-VISUALIZAÇÃO DA OBRA</span>
+        <h2 id="modalTitle">Título do Livro</h2>
+      </div>
+      
+      <div class="preview-reader">
+        <div class="reader-page" id="readerContent"></div>
+      </div>
+
+      <div class="reader-controls">
+        <button id="btnPrevPage" class="btn-luxury-sm">← Anterior</button>
+        <span id="pageCounter" class="page-counter">Página 1 de 4</span>
+        <button id="btnNextPage" class="btn-luxury-sm">Próxima →</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
